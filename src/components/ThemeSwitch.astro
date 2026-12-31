@@ -1,0 +1,58 @@
+---
+const themes = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'black', label: 'Black' },
+];
+---
+
+<div class="oe-segmented w-full max-w-72" role="group" aria-label="Theme" data-theme-switch hidden>
+  {
+    themes.map((theme) => (
+      <button type="button" data-theme-option={theme.id} aria-pressed="false">
+        {theme.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.documentElement;
+  const lightDevice = window.matchMedia('(prefers-color-scheme: light)');
+  const options = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-option]')];
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const activeTheme = () => root.dataset.theme ?? (lightDevice.matches ? 'light' : 'dark');
+
+  function sync() {
+    options.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option.dataset.themeOption === activeTheme()));
+    });
+    // Colours the phone's browser chrome to match.
+    const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = background;
+    });
+  }
+
+  function choose(theme: string) {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Storage is blocked: the choice lasts for this page only.
+    }
+    sync();
+  }
+
+  options.forEach((option) => {
+    option.addEventListener('click', () => choose(option.dataset.themeOption!));
+  });
+  toggle?.addEventListener('click', () => choose(activeTheme() === 'light' ? 'dark' : 'light'));
+  lightDevice.addEventListener('change', sync);
+
+  // The controls need JavaScript, so they stay hidden without it.
+  toggle?.removeAttribute('hidden');
+  document.querySelector('[data-theme-switch]')?.removeAttribute('hidden');
+  sync();
+</script>

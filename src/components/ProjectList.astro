@@ -1,0 +1,60 @@
+---
+interface Project {
+  id: string;
+  name: string;
+  description: string;
+  role: string;
+  tags: string[];
+  links: { repo?: string; live?: string };
+}
+
+interface Props {
+  projects: Project[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { projects, headingLevel: Heading = 'h3' } = Astro.props;
+---
+
+<ul class="oe-card oe-list">
+  {
+    projects.map((project) => (
+      <li id={project.id}>
+        <article class="p-4 md:p-5">
+          <Heading class="font-semibold">{project.name}</Heading>
+          <p class="text-sm/5 text-muted">{project.role}</p>
+          <p class="mt-2">{project.description}</p>
+          <ul class="mt-3 flex flex-wrap gap-2" aria-label="Built with">
+            {project.tags.map((tag) => (
+              <li class="oe-chip">{tag}</li>
+            ))}
+          </ul>
+          <div class="mt-2 flex flex-wrap gap-x-5">
+            {project.links.repo && (
+              <a
+                class="oe-btn oe-btn--text"
+                href={project.links.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Repository for ${project.name}`}
+              >
+                Repository
+              </a>
+            )}
+            {project.links.live && (
+              <a
+                class="oe-btn oe-btn--text"
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Live site of ${project.name}`}
+              >
+                Live site
+              </a>
+            )}
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>

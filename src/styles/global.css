@@ -1,60 +1,307 @@
+/*
+ * The Over Engineer design system, adapted for the web.
+ * Colour roles, component classes (.oe-*) and sizes keep the design system's names.
+ */
 @import "tailwindcss";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/archivo-black/latin-400.css";
 
-@theme {
-  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+/* Dark is the home theme. Light follows the device; black is only ever chosen. */
+:root {
+  color-scheme: dark;
+  --bg: #070a12;
+  --card: #141a2b;
+  --sheet: #1d2540;
+  --text: #fef9e4;
+  --text-2: #9aa3b5;
+  --primary: #fdcf00;
+  --on-primary: #070a12;
+  --pressed: #fca400;
+  --link: #fdcf00;
+  --border: #66708c;
+  --divider: #2a3350;
+  --tabbar-height: calc(61px + env(safe-area-inset-bottom));
+}
 
-  --color-neon-green: #39ff14;
-  --color-keyword-orange: #ff7b45;
-  --color-electric-blue: #00d9ff;
-  --color-panel: #0a0a0a;
-  --color-terminal-text: #e5e5e5;
-  --color-terminal-muted: #6b7280;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #fef9e4;
+    --card: #ffffff;
+    --sheet: #f5edcf;
+    --text: #070a12;
+    --text-2: #4a5268;
+    --link: #8a5a00;
+    --border: #857c5c;
+    --divider: #e8dfc0;
+  }
+}
 
-  --animate-blink: blink 1s step-end infinite;
-  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+/* Same values as the block above, for when light is picked by hand. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fef9e4;
+  --card: #ffffff;
+  --sheet: #f5edcf;
+  --text: #070a12;
+  --text-2: #4a5268;
+  --link: #8a5a00;
+  --border: #857c5c;
+  --divider: #e8dfc0;
+}
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+:root[data-theme="black"] {
+  --bg: #000000;
+  --card: #0b0f1a;
+  --sheet: #141a2b;
+  --divider: #1d2540;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo Black", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-ink: var(--text);
+  --color-muted: var(--text-2);
+  --color-link: var(--link);
+  --color-divider: var(--divider);
+
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    /* Keeps anchored sections clear of the sticky app bar. */
+    scroll-padding-top: 80px;
   }
 
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 0 rgba(57, 255, 20, 0); }
-    50% { box-shadow: 0 0 18px rgba(57, 255, 20, 0.12); }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 400 16px/22px var(--font-sans);
+    overflow-wrap: break-word;
+    padding-bottom: var(--tabbar-height);
+  }
+
+  @media (min-width: 48rem) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer components {
+  /* One readable column; the side margin grows with a notch in landscape. */
+  .page {
+    width: 100%;
+    max-width: 49rem;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
 
-body {
-  @apply bg-black text-terminal-text font-mono antialiased;
-  background-color: #000000;
-}
+  .oe-title {
+    font: 400 30px/1 var(--font-display);
+  }
 
-::selection {
-  background-color: rgba(57, 255, 20, 0.25);
-  color: #ffffff;
-}
+  .oe-heading {
+    font: 400 16px/20px var(--font-display);
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  @media (min-width: 48rem) {
+    .oe-heading--section {
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
 
-::-webkit-scrollbar-track {
-  background: #000000;
-}
+  .oe-icon-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--divider);
+    cursor: pointer;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #1f1f1f;
-  border-radius: 4px;
-}
+  .oe-icon-btn svg {
+    width: 22px;
+    height: 22px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #39ff14;
+  .oe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  .oe-btn:active {
+    background: var(--pressed);
+  }
+
+  .oe-btn--secondary {
+    background: none;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .oe-btn--secondary:active {
+    background: var(--sheet);
+  }
+
+  .oe-btn--text {
+    min-height: 44px;
+    padding: 0 2px;
+    background: none;
+    color: var(--link);
+    font-weight: 600;
+  }
+
+  .oe-btn--text:active {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .oe-card {
+    background: var(--card);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .oe-list > li + li {
+    border-top: 1px solid var(--divider);
+  }
+
+  .oe-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 10px 16px;
+  }
+
+  a.oe-row:hover {
+    background: var(--sheet);
+  }
+
+  a.oe-row:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .oe-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--sheet);
+    font: 600 14px/20px var(--font-sans);
+  }
+
+  .oe-segmented {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: var(--sheet);
+    border-radius: 14px;
+  }
+
+  .oe-segmented button {
+    min-height: 44px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+
+  .oe-segmented button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  /* Bottom of the screen on phones, inline in the app bar from 48rem up. */
+  .oe-tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    background: var(--card);
+    border-top: 1px solid var(--divider);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .oe-tab {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 0 18px;
+    font: 600 14px/20px var(--font-sans);
+    color: var(--text-2);
+  }
+
+  /* The slanted mark says "you are here". It is the only place the slant appears. */
+  .oe-tab::before {
+    content: "";
+    width: 36px;
+    height: 5px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+
+  .oe-tab:hover {
+    color: var(--text);
+  }
+
+  .oe-tab[aria-current] {
+    color: var(--link);
+  }
+
+  .oe-tab[aria-current]::before {
+    background: var(--link);
+  }
+
+  @media (min-width: 48rem) {
+    .oe-tabbar {
+      position: static;
+      margin-left: auto;
+      background: none;
+      border-top: 0;
+      padding-bottom: 0;
+    }
+
+    .oe-tab {
+      min-height: 44px;
+      align-content: center;
+      padding: 0 12px;
+    }
+  }
 }

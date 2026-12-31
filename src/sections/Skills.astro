@@ -1,22 +1,21 @@
 ---
 import skills from '../data/skills.json';
-import TerminalWindow from '../components/TerminalWindow.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import SkillGroup from '../components/SkillGroup.astro';
+import Section from '../components/Section.astro';
 ---
 
-<section class="px-4 py-16">
-  <div class="mx-auto max-w-5xl">
-    <TerminalWindow title="package.json">
-      <SectionHeader path="~/portfolio/skills" command="cat package.json | jq '.dependencies'" />
-      <div class="rounded border border-white/10 bg-black/40 p-4 font-mono text-sm">
-        <p class="text-keyword-orange mb-3">dependencies:</p>
-        <dl class="grid grid-cols-[minmax(0,auto)_1fr] gap-x-6 gap-y-2">
-          {Object.entries(skills).map(([group, list]) => (
-            <SkillGroup group={group} skills={list} />
-          ))}
-        </dl>
-      </div>
-    </TerminalWindow>
-  </div>
-</section>
+<Section id="skills" title="Skills">
+  <ul class="oe-card oe-list">
+    {
+      Object.entries(skills).map(([group, list]) => (
+        <li class="grid gap-2 p-4 md:grid-cols-[11rem_1fr] md:gap-4 md:px-5">
+          <h3 class="font-semibold md:pt-1">{group}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {list.map((skill) => (
+              <li class="oe-chip">{skill}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

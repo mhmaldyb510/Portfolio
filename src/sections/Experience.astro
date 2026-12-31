@@ -1,17 +1,23 @@
 ---
 import experience from '../data/experience.json';
-import TerminalWindow from '../components/TerminalWindow.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import LogLine from '../components/LogLine.astro';
+import Section from '../components/Section.astro';
 ---
 
-<section class="px-4 py-16">
-  <div class="mx-auto max-w-5xl">
-    <TerminalWindow title="timeline.log">
-      <SectionHeader path="~/portfolio/timeline" command="cat timeline.log" />
-      <div class="space-y-2">
-        {experience.map((entry) => <LogLine entry={entry} />)}
-      </div>
-    </TerminalWindow>
-  </div>
-</section>
+<Section id="career" title="Career">
+  <ol class="oe-card oe-list">
+    {
+      experience.map((entry) => (
+        <li class="p-4 md:p-5">
+          <h3 class="font-semibold">{entry.title}</h3>
+          <p class="text-sm/5 text-muted">
+            {entry.organization && `${entry.organization}, `}
+            {entry.dateRange}
+          </p>
+          {entry.details.map((detail) => (
+            <p class="mt-2">{detail}</p>
+          ))}
+        </li>
+      ))
+    }
+  </ol>
+</Section>

@@ -1,12 +1,19 @@
 ---
+import AppBar from '../components/AppBar.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import archivoBlack from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
+import '../styles/global.css';
+
 interface Props {
   title?: string;
   description?: string;
+  current?: 'home' | 'projects';
 }
 
 const {
   title = 'Mohamed Naser Eldeeb | Portfolio',
   description = 'Software Engineer specializing in Flutter, backend services, cloud deployments, and scalable software solutions.',
+  current,
 } = Astro.props;
 ---
 
@@ -14,46 +21,28 @@ const {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fef9e4" media="(prefers-color-scheme: light)" />
+    <script is:inline>
+      // Applied before first paint so a chosen theme never flashes.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (['light', 'dark', 'black'].includes(theme)) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="preload" href={archivoBlack} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-black text-terminal-text">
+  <body class="min-h-screen antialiased">
+    <AppBar current={current} />
     <slot />
+    <footer class="page flex justify-start py-8">
+      <ThemeSwitch />
+    </footer>
   </body>
 </html>
-
-<script>
-  (function () {
-    function typeWriter(el: HTMLElement) {
-      const text = el.dataset.text || '';
-      let i = 0;
-      el.textContent = '';
-      const speed = el.dataset.speed ? parseInt(el.dataset.speed, 10) : 28;
-
-      function type() {
-        if (i < text.length) {
-          el.textContent += text.charAt(i);
-          i++;
-          setTimeout(type, speed);
-        }
-      }
-
-      const delay = el.dataset.delay ? parseInt(el.dataset.delay, 10) : 0;
-      setTimeout(type, delay);
-    }
-
-    function init() {
-      document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach(typeWriter);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-</script>

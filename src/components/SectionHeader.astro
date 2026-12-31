@@ -1,16 +1,15 @@
 ---
 import TerminalPrompt from './TerminalPrompt.astro';
-import BlinkCursor from './BlinkCursor.astro';
 
 interface Props {
   path: string;
   command: string;
+  typed?: boolean;
 }
 
-const { path, command } = Astro.props;
+const { path, command, typed } = Astro.props;
 ---
 
 <div class="mb-5">
-  <TerminalPrompt path={path} command={command} />
-  <BlinkCursor />
+  <TerminalPrompt path={path} command={command} typed={typed} />
 </div>

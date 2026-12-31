@@ -7,7 +7,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 const featuredProjects = projects.slice(0, 3);
 ---
 
-<section id="projects" class="px-4 py-16">
+<section id="projects" class="px-4 py-8">
   <h2 class="sr-only">Projects</h2>
   <div class="mx-auto max-w-5xl">
     <TerminalWindow title="~/projects">
@@ -18,7 +18,7 @@ const featuredProjects = projects.slice(0, 3);
       <div class="mt-6 flex justify-center">
         <a
           href="/projects/"
-          class="inline-flex min-h-11 items-center gap-2 rounded border border-amber/30 bg-amber/5 px-4 py-2 text-sm font-bold text-amber transition-all duration-300 hover:bg-amber/10 hover:border-amber hover:shadow-[0_0_16px_rgba(252,164,0,0.2)]"
+          class="btn"
         >
           [View all projects]
         </a>

@@ -12,7 +12,7 @@ const time = (1.2 + index * 0.4).toFixed(1);
 
 <div class="mb-3 group">
   <p class="text-sm text-muted">
-    <span class="text-primary">64 bytes</span> from{' '}
+    <span class="text-ink">64 bytes</span> from{' '}
     <span class="text-amber">{name.toLowerCase()}</span>: icmp_seq={index + 1} ttl=64 time=
     <span class="text-ink">{time} ms</span>
   </p>
@@ -20,8 +20,9 @@ const time = (1.2 + index * 0.4).toFixed(1);
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    class="ml-4 -my-3 inline-flex max-w-full items-center gap-2 py-3 text-sm wrap-anywhere text-primary hover:underline transition-colors"
+    class="ml-4 -my-3 inline-flex max-w-full items-center gap-2 py-3 text-sm text-primary hover:underline transition-colors"
   >
-    <span class="text-muted">-></span> {display}
+    <span class="shrink-0 whitespace-nowrap text-muted" aria-hidden="true">-></span>
+    <span class="min-w-0 break-words">{display}</span>
   </a>
 </div>

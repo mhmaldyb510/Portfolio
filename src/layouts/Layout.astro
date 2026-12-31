@@ -1,5 +1,8 @@
 ---
+import SiteNav from '../components/SiteNav.astro';
 import profile from '../data/profile.json';
+import monoRegular from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import monoBold from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -26,6 +29,8 @@ const shareImage = new URL('/og.png', Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a12" />
+    <link rel="preload" href={monoRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoBold} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -57,6 +62,7 @@ const shareImage = new URL('/og.png', Astro.site);
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body class="min-h-screen bg-bg text-ink">
+    <SiteNav />
     <slot />
   </body>
 </html>
@@ -67,20 +73,18 @@ const shareImage = new URL('/og.png', Astro.site);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => {
-    if (still) return;
-    const text = el.textContent ?? '';
-    // Screen readers get the whole line at once, not a half-typed one.
-    el.closest('h1')?.setAttribute('aria-label', text);
-    const typed = document.createElement('span');
+    const typed = el.firstElementChild;
+    if (still || !typed) return;
+    const text = typed.textContent ?? '';
     const rest = document.createElement('span');
     rest.style.visibility = 'hidden';
-    el.replaceChildren(typed, rest);
+    el.append(rest); // typed text, cursor, then the rest
 
     let length = 0;
     (function type() {
       typed.textContent = text.slice(0, length);
       rest.textContent = text.slice(length);
-      if (length++ < text.length) setTimeout(type, 28);
+      if (length++ < text.length) setTimeout(type, 60);
     })();
   });
 </script>

@@ -1,13 +1,16 @@
 ---
+import Typewriter from './Typewriter.astro';
+
 interface Props {
   path?: string;
   command?: string;
+  typed?: boolean;
 }
 
-const { path = '~/portfolio', command = '' } = Astro.props;
+const { path = '~/portfolio', command = '', typed = false } = Astro.props;
 ---
 
-<span class="font-mono text-sm wrap-anywhere sm:text-base">
-  <span class="text-muted">mhmaldyb510</span><span class="text-ink">@</span><span class="text-primary">system</span><span class="text-ink">:</span><span class="text-amber">{path}</span><span class="text-ink">$</span>
-  {command && <span class="ml-2 text-ink">{command}</span>}
+<span class="font-mono text-sm break-words sm:text-base">
+  <span class="whitespace-nowrap"><span class="text-muted">mhmaldyb510</span><span class="text-ink">@system:</span></span><wbr /><span class="whitespace-nowrap"><span class="text-amber">{path}</span><span class="text-ink">$</span></span>
+  {command && (typed ? <Typewriter text={command} class="ml-2 text-ink" /> : <span class="ml-2 text-ink">{command}</span>)}
 </span>

@@ -9,8 +9,7 @@ const { title = 'terminal', class: className = '' } = Astro.props;
 
 <div
   class:list={[
-    'rounded-lg border border-divider bg-card overflow-hidden transition-all duration-300',
-    'hover:border-primary/30 hover:shadow-[0_0_24px_rgba(253,207,0,0.08)]',
+    'rounded-lg border border-divider bg-card overflow-hidden',
     className,
   ]}
 >
@@ -20,7 +19,7 @@ const { title = 'terminal', class: className = '' } = Astro.props;
       <span class="w-3 h-3 rounded-full bg-[#ffbd2e] ring-1 ring-black/50"></span>
       <span class="w-3 h-3 rounded-full bg-[#27c93f] ring-1 ring-black/50"></span>
     </div>
-    <span class="ml-2 text-xs text-muted font-mono">{title}</span>
+    <span class="ml-2 text-sm text-muted font-mono">{title}</span>
   </div>
   <div class="p-4 sm:p-5">
     <slot />

@@ -4,7 +4,7 @@
 
 /* Colours are the dark theme of The Over Engineer design system. */
 @theme {
-  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --color-bg: #070a12;
   --color-card: #141a2b;
@@ -14,6 +14,7 @@
   --color-primary: #fdcf00;
   --color-amber: #fca400;
   --color-divider: #2a3350;
+  --color-border: #66708c;
 
   --animate-blink: blink 1s step-end infinite;
   --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
@@ -31,6 +32,8 @@
 
 html {
   color-scheme: dark;
+  /* Keeps anchored and focused content clear of the sticky navigation. */
+  scroll-padding-top: 3.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -51,6 +54,37 @@ body {
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-bg);
+}
+
+/* One solid primary action; everything else is outlined. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .btn:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+  }
 }
 
 /* Custom scrollbar */

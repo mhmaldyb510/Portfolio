@@ -13,15 +13,14 @@ interface Props {
 
 const { entry } = Astro.props;
 const level = entry.type === 'education' ? 'EDU' : 'INFO';
-const levelColor = entry.type === 'education' ? 'text-ink' : 'text-primary';
 ---
 
 <div
-  class="mb-4 border-l-2 border-divider pl-4 last:mb-0 hover:border-primary/50 transition-colors"
+  class="mb-4 border-l-2 border-divider pl-4 last:mb-0"
 >
   <div class="flex flex-wrap items-baseline gap-2 text-sm">
     <span class="text-amber font-semibold">[{entry.dateRange}]</span>
-    <span class:list={['text-xs font-bold', levelColor]}>{level}</span>
+    <span class="font-bold text-muted">{level}</span>
     <h3 class="text-ink font-bold">{entry.title}</h3>
     {entry.organization && <span class="text-muted">@ {entry.organization}</span>}
   </div>

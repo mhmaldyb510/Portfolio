@@ -5,9 +5,49 @@ import Projects from '../sections/Projects.astro';
 import Experience from '../sections/Experience.astro';
 import Skills from '../sections/Skills.astro';
 import Contact from '../sections/Contact.astro';
+import profile from '../data/profile.json';
+import contact from '../data/contact.json';
+import experience from '../data/experience.json';
+import skills from '../data/skills.json';
+import photo from '../assets/profile.png';
+
+const home = new URL('/', Astro.site).href;
+
+// Tells search engines that this page is about a person, and where else they are.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: profile.name },
+    {
+      '@type': 'ProfilePage',
+      url: home,
+      isPartOf: { '@id': `${home}#website` },
+      mainEntity: { '@id': `${home}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${home}#person`,
+      name: profile.name,
+      url: home,
+      image: new URL(photo.src, Astro.site).href,
+      jobTitle: 'Software Engineer',
+      description: profile.summary,
+      sameAs: contact.links.filter((link) => link.url.startsWith('http')).map((link) => link.url),
+      alumniOf: experience
+        .filter((entry) => entry.type === 'education')
+        .map((entry) => ({ '@type': 'CollegeOrUniversity', name: entry.organization })),
+      knowsAbout: Object.values(skills).flat(),
+    },
+  ],
+};
 ---
 
-<Layout current="home">
+<Layout
+  title={`${profile.name} | Flutter Software Engineer`}
+  description={`${profile.name} is a software engineer specializing in Flutter, backend services and cloud deployment. Projects, experience, skills and contact.`}
+  current="home"
+  jsonLd={jsonLd}
+>
   <main>
     <Hero />
     <Projects />

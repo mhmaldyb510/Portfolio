@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import profile from '../data/profile.json';
+---
+
+<Layout title={`Page not found | ${profile.name}`} noindex>
+  <main class="page py-16">
+    <h1 class="oe-title">Nothing here</h1>
+    <p class="mt-4 text-muted">The link is wrong, or the page moved.</p>
+    <a class="oe-btn mt-6" href="/">Go to the home page</a>
+  </main>
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import AppBar from '../components/AppBar.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
+import profile from '../data/profile.json';
 import archivoBlack from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 import '../styles/global.css';
 
@@ -8,13 +9,20 @@ interface Props {
   title?: string;
   description?: string;
   current?: 'home' | 'projects';
+  jsonLd?: object;
+  noindex?: boolean;
 }
 
 const {
   title = 'Mohamed Naser Eldeeb | Portfolio',
   description = 'Software Engineer specializing in Flutter, backend services, cloud deployments, and scalable software solutions.',
   current,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -32,11 +40,35 @@ const {
       } catch {}
     </script>
     <link rel="preload" href={archivoBlack} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     <title>{title}</title>
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={url} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={profile.name} />
+          <meta property="og:locale" content="en_US" />
+          <meta property="og:url" content={url} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={shareImage} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={`${profile.name}, software engineer`} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body class="min-h-screen antialiased">
     <AppBar current={current} />

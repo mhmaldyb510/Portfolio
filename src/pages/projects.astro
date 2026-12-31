@@ -1,10 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProjectList from '../components/ProjectList.astro';
+import profile from '../data/profile.json';
 import projects from '../data/projects.json';
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const title = `Projects | ${profile.name}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url,
+  name: title,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: project.name,
+        description: project.description,
+        url: `${url}#${project.id}`,
+      },
+    })),
+  },
+};
 ---
 
-<Layout title="Projects | Mohamed Naser Eldeeb" current="projects">
+<Layout
+  title={title}
+  description={`Software projects by ${profile.name}: ${projects.map((project) => project.name).join(', ')}. Flutter, backend, Firebase and deployment work.`}
+  current="projects"
+  jsonLd={jsonLd}
+>
   <main class="page py-8 md:py-12">
     <h1 class="oe-title mb-5">Projects</h1>
     <ProjectList projects={projects} headingLevel="h2" />

@@ -1,16 +1,26 @@
 ---
-import Typewriter from './Typewriter.astro';
+import BlinkCursor from './BlinkCursor.astro';
 
 interface Props {
   path?: string;
   command?: string;
-  typed?: boolean;
+  cursor?: boolean;
 }
 
-const { path = '~/portfolio', command = '', typed = false } = Astro.props;
+const { path = '~/portfolio', command = '', cursor = false } = Astro.props;
 ---
 
 <span class="font-mono text-sm break-words sm:text-base">
   <span class="whitespace-nowrap"><span class="text-muted">mhmaldyb510</span><span class="text-ink">@system:</span></span><wbr /><span class="whitespace-nowrap"><span class="text-amber">{path}</span><span class="text-ink">$</span></span>
-  {command && (typed ? <Typewriter text={command} class="ml-2 text-ink" /> : <span class="ml-2 text-ink">{command}</span>)}
+  {
+    command &&
+      (cursor ? (
+        <span class="ml-2 whitespace-nowrap text-ink">
+          <span data-cmd>{command}</span>
+          <BlinkCursor />
+        </span>
+      ) : (
+        <span data-cmd class="ml-2 text-ink">{command}</span>
+      ))
+  }
 </span>

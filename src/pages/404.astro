@@ -8,10 +8,11 @@ import profile from '../data/profile.json';
 <Layout title={`Page not found | ${profile.name}`} noindex>
   <main class="flex min-h-[calc(100svh-3rem)] items-center justify-center px-4 py-16">
     <TerminalWindow title="404" class="w-full min-w-0 max-w-2xl">
-      <SectionHeader path="~/portfolio" command="cd ./this-page" typed />
-      <h1 class="text-lg font-bold text-ink sm:text-2xl">404: page not found</h1>
-      <p class="mt-2 text-sm text-muted">bash: cd: ./this-page: No such file or directory</p>
+      <SectionHeader path="~/portfolio" command="cd ./this-page" cursor />
+      <h1 data-print class="text-lg font-bold text-ink sm:text-2xl">404: page not found</h1>
+      <p data-print class="mt-2 text-sm text-muted">bash: cd: ./this-page: No such file or directory</p>
       <a
+        data-print
         href="/"
         class="btn btn-primary mt-5"
       >

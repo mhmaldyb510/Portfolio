@@ -8,6 +8,6 @@ const { group, skills } = Astro.props;
 ---
 
 <div class="contents">
-  <dt class="text-amber font-semibold">{group}</dt>
-  <dd class="mb-2 text-ink sm:mb-0">{skills.join(', ')}</dd>
+  <dt data-print class="text-amber font-semibold">{group}</dt>
+  <dd data-print class="mb-2 text-ink sm:mb-0">{skills.join(', ')}</dd>
 </div>

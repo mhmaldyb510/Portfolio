@@ -2,12 +2,15 @@
 interface Props {
   title?: string;
   class?: string;
+  /** Milliseconds between output lines as they print. */
+  step?: number;
 }
 
-const { title = 'terminal', class: className = '' } = Astro.props;
+const { title = 'terminal', class: className = '', step = 80 } = Astro.props;
 ---
 
 <div
+  data-run={step}
   class:list={[
     'rounded-lg border border-divider bg-card overflow-hidden',
     className,

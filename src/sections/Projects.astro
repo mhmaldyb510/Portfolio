@@ -15,7 +15,7 @@ const featuredProjects = projects.slice(0, 3);
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {featuredProjects.map((project) => <ProjectCard project={project} />)}
       </div>
-      <div class="mt-6 flex justify-center">
+      <div data-print class="mt-6 flex justify-center">
         <a
           href="/projects/"
           class="btn"

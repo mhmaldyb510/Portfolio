@@ -18,7 +18,7 @@ const links = [
           <a
             href={link.href}
             aria-current={link.current ? 'page' : undefined}
-            class="inline-flex min-h-11 min-w-11 items-center justify-center text-primary hover:underline aria-[current=page]:underline"
+            class="nav-link relative inline-flex min-h-11 min-w-11 items-center justify-center text-primary hover:underline"
           >
             {link.label}
           </a>
@@ -26,4 +26,5 @@ const links = [
       ))
     }
   </ul>
+  <div class="progress" aria-hidden="true"></div>
 </nav>

@@ -4,12 +4,12 @@ import TerminalPrompt from './TerminalPrompt.astro';
 interface Props {
   path: string;
   command: string;
-  typed?: boolean;
+  cursor?: boolean;
 }
 
-const { path, command, typed } = Astro.props;
+const { path, command, cursor } = Astro.props;
 ---
 
 <div class="mb-5">
-  <TerminalPrompt path={path} command={command} typed={typed} />
+  <TerminalPrompt path={path} command={command} cursor={cursor} />
 </div>

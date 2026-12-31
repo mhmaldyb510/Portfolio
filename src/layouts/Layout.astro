@@ -29,6 +29,14 @@ const shareImage = new URL('/og.png', Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a12" />
+    <script is:inline>
+      // Hides what will print in before the first paint, and gives up if the animation never starts.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement;
+        root.classList.add('motion');
+        setTimeout(() => 'motionReady' in root.dataset || root.classList.remove('motion'), 3000);
+      }
+    </script>
     <link rel="preload" href={monoRegular} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoBold} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -68,23 +76,5 @@ const shareImage = new URL('/og.png', Astro.site);
 </html>
 
 <script>
-  // Types out text that is already in the page. The untyped rest stays invisible,
-  // so it holds its space and nothing below moves.
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => {
-    const typed = el.firstElementChild;
-    if (still || !typed) return;
-    const text = typed.textContent ?? '';
-    const rest = document.createElement('span');
-    rest.style.visibility = 'hidden';
-    el.append(rest); // typed text, cursor, then the rest
-
-    let length = 0;
-    (function type() {
-      typed.textContent = text.slice(0, length);
-      rest.textContent = text.slice(length);
-      if (length++ < text.length) setTimeout(type, 60);
-    })();
-  });
+  import '../scripts/motion';
 </script>

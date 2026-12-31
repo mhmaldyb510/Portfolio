@@ -68,7 +68,7 @@ body {
     color: var(--color-ink);
     font-size: 0.875rem;
     font-weight: 700;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, translate 0.2s;
   }
 
   .btn:hover {
@@ -84,6 +84,108 @@ body {
   .btn-primary:hover {
     background: var(--color-amber);
     border-color: var(--color-amber);
+  }
+}
+
+/* Output waits until its command has run. Only with scripting and motion on. */
+@media screen {
+  .motion [data-print],
+  .motion [data-cmd] {
+    opacity: 0;
+  }
+
+  /* Anything reached by keyboard shows at once. */
+  .motion [data-print]:focus-within {
+    opacity: 1;
+  }
+
+  /* A page's own cursor waits for its command to finish. */
+  .motion :is([data-cmd], [data-typing]) + .animate-blink {
+    visibility: hidden;
+  }
+}
+
+/* The typing caret takes no room, so a line never rewraps while it types. */
+.caret::after {
+  content: "\2588";
+  position: absolute;
+}
+
+/* "You are here" and reading progress use the design system's slant. */
+.nav-link::before,
+.progress {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.nav-link::before {
+  content: "";
+  top: 0;
+  width: 100%;
+  background: var(--color-primary);
+  scale: 0 1;
+  transform-origin: left;
+}
+
+.nav-link[aria-current]::before {
+  scale: 1 1;
+}
+
+.progress {
+  bottom: -1px;
+  width: calc(var(--progress, 0) * 100%);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-amber));
+}
+
+/* A project card's border lights up near the pointer. */
+.card {
+  position: relative;
+  transition: translate 0.2s ease-out;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0), var(--color-primary), transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.card:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link::before {
+    transition: scale 0.25s;
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      translate: 0 -4px;
+    }
+
+    .btn:hover {
+      translate: 0 -2px;
+    }
+  }
+
+  .btn:active {
+    translate: 0 0;
   }
 }
 

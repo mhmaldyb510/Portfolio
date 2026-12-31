@@ -8,10 +8,10 @@ import SkillGroup from '../components/SkillGroup.astro';
 <section id="skills" class="px-4 py-8">
   <h2 class="sr-only">Skills</h2>
   <div class="mx-auto max-w-5xl">
-    <TerminalWindow title="package.json">
+    <TerminalWindow title="package.json" step={50}>
       <SectionHeader path="~/portfolio/skills" command="cat package.json | jq '.dependencies'" />
       <div class="rounded border border-divider bg-bg p-4 font-mono text-sm">
-        <p class="text-amber mb-3">dependencies:</p>
+        <p data-print class="text-amber mb-3">dependencies:</p>
         <dl class="grid sm:grid-cols-[minmax(0,auto)_1fr] gap-x-6 gap-y-2">
           {Object.entries(skills).map(([group, list]) => (
             <SkillGroup group={group} skills={list} />

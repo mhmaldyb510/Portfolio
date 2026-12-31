@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProjectList from '../components/ProjectList.astro';
+import TerminalWindow from '../components/TerminalWindow.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import profile from '../data/profile.json';
 import projects from '../data/projects.json';
 
@@ -31,11 +33,24 @@ const jsonLd = {
 <Layout
   title={title}
   description={`Software projects by ${profile.name}: ${projects.map((project) => project.name).join(', ')}. Flutter, backend, Firebase and deployment work.`}
-  current="projects"
   jsonLd={jsonLd}
 >
-  <main class="page py-8 md:py-12">
-    <h1 class="oe-title mb-5">Projects</h1>
-    <ProjectList projects={projects} headingLevel="h2" />
+  <main class="min-h-screen px-4 py-16">
+    <div class="mx-auto max-w-5xl space-y-6">
+      <h1 class="sr-only">Projects by {profile.name}</h1>
+      <a
+        href="/"
+        class="-my-3 inline-flex items-center gap-2 py-3 text-sm text-primary hover:underline transition-colors"
+      >
+        ← cd ~/
+      </a>
+
+      <TerminalWindow title="~/projects">
+        <SectionHeader path="~/portfolio/projects" command="ls -la" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => <ProjectCard project={project} headingLevel="h2" />)}
+        </div>
+      </TerminalWindow>
+    </div>
   </main>
 </Layout>

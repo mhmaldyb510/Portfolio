@@ -1,0 +1,13 @@
+---
+interface Props {
+  path?: string;
+  command?: string;
+}
+
+const { path = '~/portfolio', command = '' } = Astro.props;
+---
+
+<span class="font-mono text-sm wrap-anywhere sm:text-base">
+  <span class="text-muted">mhmaldyb510</span><span class="text-ink">@</span><span class="text-primary">system</span><span class="text-ink">:</span><span class="text-amber">{path}</span><span class="text-ink">$</span>
+  {command && <span class="ml-2 text-ink">{command}</span>}
+</span>

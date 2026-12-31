@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: string;
+  url: string;
+  display: string;
+  index: number;
+}
+
+const { name, url, display, index } = Astro.props;
+const time = (1.2 + index * 0.4).toFixed(1);
+---
+
+<div class="mb-3 group">
+  <p class="text-sm text-muted">
+    <span class="text-primary">64 bytes</span> from{' '}
+    <span class="text-amber">{name.toLowerCase()}</span>: icmp_seq={index + 1} ttl=64 time=
+    <span class="text-ink">{time} ms</span>
+  </p>
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="ml-4 -my-3 inline-flex max-w-full items-center gap-2 py-3 text-sm wrap-anywhere text-primary hover:underline transition-colors"
+  >
+    <span class="text-muted">-></span> {display}
+  </a>
+</div>

@@ -1,12 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TerminalWindow from '../components/TerminalWindow.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 import profile from '../data/profile.json';
 ---
 
 <Layout title={`Page not found | ${profile.name}`} noindex>
-  <main class="page py-16">
-    <h1 class="oe-title">Nothing here</h1>
-    <p class="mt-4 text-muted">The link is wrong, or the page moved.</p>
-    <a class="oe-btn mt-6" href="/">Go to the home page</a>
+  <main class="flex min-h-svh items-center justify-center px-4 py-16">
+    <TerminalWindow title="404" class="w-full min-w-0 max-w-2xl">
+      <SectionHeader path="~/portfolio" command="cd ./this-page" />
+      <h1 class="text-lg font-bold text-primary sm:text-2xl">404: page not found</h1>
+      <p class="mt-2 text-sm text-muted">bash: cd: ./this-page: No such file or directory</p>
+      <a
+        href="/"
+        class="mt-5 inline-flex min-h-11 items-center rounded border border-primary/30 bg-primary/5 px-4 text-sm font-bold text-primary hover:border-primary"
+      >
+        [cd ~/]
+      </a>
+    </TerminalWindow>
   </main>
 </Layout>

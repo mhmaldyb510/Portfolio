@@ -1,14 +1,10 @@
 ---
-import AppBar from '../components/AppBar.astro';
-import ThemeSwitch from '../components/ThemeSwitch.astro';
 import profile from '../data/profile.json';
-import archivoBlack from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
-  current?: 'home' | 'projects';
   jsonLd?: object;
   noindex?: boolean;
 }
@@ -16,7 +12,6 @@ interface Props {
 const {
   title = 'Mohamed Naser Eldeeb | Portfolio',
   description = 'Software Engineer specializing in Flutter, backend services, cloud deployments, and scalable software solutions.',
-  current,
   jsonLd,
   noindex = false,
 } = Astro.props;
@@ -29,17 +24,8 @@ const shareImage = new URL('/og.png', Astro.site);
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fef9e4" media="(prefers-color-scheme: light)" />
-    <script is:inline>
-      // Applied before first paint so a chosen theme never flashes.
-      try {
-        const theme = localStorage.getItem('theme');
-        if (['light', 'dark', 'black'].includes(theme)) document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
-    <link rel="preload" href={archivoBlack} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a12" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -70,11 +56,31 @@ const shareImage = new URL('/og.png', Astro.site);
     }
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
-  <body class="min-h-screen antialiased">
-    <AppBar current={current} />
+  <body class="min-h-screen bg-bg text-ink">
     <slot />
-    <footer class="page flex justify-start py-8">
-      <ThemeSwitch />
-    </footer>
   </body>
 </html>
+
+<script>
+  // Types out text that is already in the page. The untyped rest stays invisible,
+  // so it holds its space and nothing below moves.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => {
+    if (still) return;
+    const text = el.textContent ?? '';
+    // Screen readers get the whole line at once, not a half-typed one.
+    el.closest('h1')?.setAttribute('aria-label', text);
+    const typed = document.createElement('span');
+    const rest = document.createElement('span');
+    rest.style.visibility = 'hidden';
+    el.replaceChildren(typed, rest);
+
+    let length = 0;
+    (function type() {
+      typed.textContent = text.slice(0, length);
+      rest.textContent = text.slice(length);
+      if (length++ < text.length) setTimeout(type, 28);
+    })();
+  });
+</script>
